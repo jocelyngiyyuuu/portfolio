@@ -153,6 +153,13 @@ nav [aria-current]{color:white;font-weight:660}
    background:linear-gradient(123deg,transparent 23%,#a7caff66 49%,#020819bb 68%,transparent);
    --turn:inherit;opacity:sin(var(--turn))}
 }
+
+.projects{align-items:start}
+.projects summary{padding:10px 0;min-height:44px;scroll-margin-top:12px}
+.projects details p{margin:0 0 16px;overflow-wrap:anywhere}
+.projects details strong{display:block;color:#f7f9ff;margin-bottom:3px}
+.projects details a{display:inline-block;padding-block:10px;text-decoration:underline;text-underline-offset:4px}
+.projects details :focus-visible{outline:2px solid #87bbff;outline-offset:3px}
 </style></head>
 <body>
 <div id="sky" aria-hidden="true"><div class="drift far"></div><div class="drift near"></div></div>
@@ -204,10 +211,27 @@ nav [aria-current]{color:white;font-weight:660}
 <div><h3>How I work</h3><p>I use Python and Linux to automate everyday tasks. I test my tools with different inputs to find problems early.</p><small>Python / Linux / Software testing</small></div></div></section>
 <section id="portfolio" class="wrap section"><small>02 / Portfolio</small><h2>Selected <span>projects</span></h2>
 <div class="projects">
-<article><div class="cover radio" aria-hidden="true"><div>◉</div></div><div><small>Python / Discord / ESP32</small><h3>TOD</h3><p>My personal assistant, formerly Jarvis, accepts Vietnamese commands in the terminal and Discord. It can control devices by infrared through an ESP32.</p><a href="https://github.com/jocelyngiyyuuu/jarvis-assistant">View repository ↗</a></div></article>
-<article><div class="cover sales" aria-hidden="true"><div><i></i><i></i><i></i><i></i><i></i></div></div><div><small>Excel / Synthetic data</small><h3>Sales Dashboard</h3><p>I used 274 fictional orders to build a demo dashboard. Filter by month to compare key figures and charts.</p><details><summary>About the data</summary>All orders are made up for this project. No customer data is included.</details></div></article>
-<article><div class="cover pdf" aria-hidden="true"><div>PDF</div></div><div><small>Python / pypdf</small><h3>PDF Automation</h3><p>Merge several documents, split long files into pages or rename a folder of PDFs in one go.</p><details><summary>Test results</summary>All 12 tests passed on Linux. I haven’t tested Windows yet.</details></div></article>
-<article><div class="cover wall" aria-hidden="true"><div></div></div><div><small>Python / GTK4 / GNOME</small><h3>Wallpaper Selector</h3><p>Browse thumbnails and choose separate backgrounds for light and dark mode on a GNOME desktop.</p><a href="https://github.com/jocelyngiyyuuu/wallpaper-selector">View repository ↗</a></div></article>
+<article><div class="cover radio" aria-hidden="true"><div>◉</div></div><div><small>Python / Discord / ESP32</small><h3>TOD</h3><p>TOD, formerly Jarvis, lets me control my Ubuntu desktop with short Vietnamese commands.</p>
+<details><summary>Project details for TOD</summary>
+<p><strong>How it works</strong>I type a command in the terminal or send it through Discord. Python reads the request and opens an app, searches YouTube or changes the volume.</p>
+<p><strong>Hardware test</strong>I also built an ESP32 prototype that sends infrared signals. I tested turning a fan on and off. Other devices and commands still need more testing.</p>
+<a href="https://github.com/jocelyngiyyuuu/jarvis-assistant">View repository ↗</a> · <a href="https://github.com/jocelyngiyyuuu/jarvis-assistant/commit/c3a8c4f2885385127055cb4af05ccd69f2985ac1">See commit c3a8c4f ↗</a></details></div></article>
+<article><div class="cover sales" aria-hidden="true"><div><i></i><i></i><i></i><i></i><i></i></div></div><div><small>Excel / Synthetic data</small><h3>Sales Dashboard</h3><p>I built an Excel dashboard to compare monthly sales without reading 274 fictional orders one by one.</p>
+<details><summary>Project details for Sales Dashboard</summary>
+<p><strong>Data and workflow</strong>This personal demo uses sample orders and inventory data. I used AI to help build it. Choose a month to update the chart and three figures.</p>
+<p><strong>December example</strong>The dashboard shows 51 orders and $2,558 in revenue. It also shows gross profit.</p>
+<p><strong>Checks</strong>All 6 checks passed. I verified the dashboard in Google Sheets. I have not tested it in desktop Excel.</p>
+</details></div></article>
+<article><div class="cover pdf" aria-hidden="true"><div>PDF</div></div><div><small>Python / pypdf</small><h3>PDF Automation</h3><p>I built a Python tool to handle batches of PDFs so I could avoid opening and editing each file by hand.</p>
+<details><summary>Project details for PDF Automation</summary>
+<p><strong>Files in, files out</strong>Choose several PDFs to merge into one document, split a long PDF into separate pages or rename a folder of PDFs in one batch.</p>
+<p><strong>Tools and tests</strong>I used Python and pypdf with help from AI for this personal demo. All 12 tests passed on Linux. I have not tested it on Windows.</p>
+</details></div></article>
+<article><div class="cover wall" aria-hidden="true"><div></div></div><div><small>Python / GTK4 / GNOME</small><h3>Wallpaper Selector</h3><p>I built a GNOME picker to set the same wallpaper in light and dark mode with one click.</p>
+<details><summary>Project details for Wallpaper Selector</summary>
+<p><strong>How it works</strong>The Python app shows image thumbnails in GTK4. Click one and the app saves the image link in both GNOME settings, then closes.</p>
+<p><strong>What the code sets</strong>The app uses gsettings to write the same file URI to picture-uri and picture-uri-dark. Switching modes keeps the same background.</p>
+<a href="https://github.com/jocelyngiyyuuu/wallpaper-selector/blob/main/wallpaper.py">Read wallpaper.py ↗</a></details></div></article>
 </div></section>
 <section id="contact" class="wrap section"><small>03 / Contact</small><h2>Let’s <span>connect.</span></h2><p>Working on a circuit or an automation project? I’d love to hear about it.</p><div class="actions"><a class="primary" href="https://www.linkedin.com/in/nguy%E1%BB%85n-khoa-b67916292/">LinkedIn ↗</a><a href="#home">Back to top ↑</a></div></section>
 </main>
