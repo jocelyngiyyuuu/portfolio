@@ -157,6 +157,7 @@ nav [aria-current]{color:white;font-weight:660}
 .projects details strong{display:block;color:#f7f9ff;margin-bottom:3px}
 .projects details a{display:inline-block;padding-block:10px;text-decoration:underline;text-underline-offset:4px}
 .projects details :focus-visible{outline:2px solid #87bbff;outline-offset:3px}
+.project-column{display:grid;gap:inherit;min-width:0;grid-template-columns:minmax(0,1fr);align-content:start}
 </style></head>
 <body>
 <div id="sky" aria-hidden="true"><div class="drift far"></div><div class="drift near"></div></div>
@@ -582,4 +583,30 @@ syncSky();skyToggle.hidden=false;
   catch{report.focus();report.select();phase.textContent='Press Ctrl+C to copy.'}
  }
 })();
+
+// Keep the original reading order on phones and independent stacks on desktop.
+{
+ const grid = $('.projects');
+ const cards = Array.from(grid.children);
+ const mobile = matchMedia('(max-width:740px)');
+ function layoutProjects() {
+  const focus = document.activeElement;
+  const restore = grid.contains(focus);
+  if (mobile.matches) {
+   if (cards[0].parentElement === grid) return;
+   grid.replaceChildren(...cards);
+  } else {
+   const columns = [0,1].map(() => {
+    const column = document.createElement('div');
+    column.className = 'project-column';
+    return column;
+   });
+   cards.forEach((card,i) => columns[i % 2].append(card));
+   grid.replaceChildren(...columns);
+  }
+  if (restore) focus.focus({preventScroll:true});
+ }
+ layoutProjects();
+ mobile.addEventListener?.('change',layoutProjects);
+}
 </script></body></html>
